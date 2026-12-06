@@ -256,7 +256,7 @@ nav{
 .badge{font-size:11.5px;padding:5px 12px;border-radius:20px;background:rgba(108,92,231,0.15);color:var(--indigo-soft);border:1px solid rgba(108,92,231,0.3);}
 
 /* projects */
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.proj-grid{display:grid;grid-template-columns:1fr;gap:70px;max-width:1000px;margin:0 auto;padding-bottom:40px;}
 .proj-card{
   position:relative;padding:32px 26px;border-radius:var(--radius);background:var(--panel);
   border:1px solid var(--line);overflow:hidden;transition:transform .35s ease,box-shadow .35s ease;
@@ -268,12 +268,12 @@ nav{
 }
 .proj-card:hover{transform:translateY(-10px);box-shadow:0 30px 50px -20px rgba(0,0,0,.55);}
 .proj-card:hover::before{left:0;}
-.proj-card{padding:0 0 32px;}
-.proj-body{padding:22px 26px 0;}
+.proj-card{padding:0;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;position:sticky;top:100px;background:var(--panel);box-shadow:0 -14px 40px -12px rgba(0,0,0,.65);}
+.proj-body{padding:28px 32px;}
 .proj-thumb{
   position:relative;display:flex;align-items:center;justify-content:center;
   width:100%;aspect-ratio:16/9;overflow:hidden;
-  border-radius:var(--radius) var(--radius) 0 0;
+  border-radius:var(--radius) 0 0 var(--radius);
   background:linear-gradient(135deg,rgba(108,92,231,0.18),rgba(255,61,129,0.12));
 }
 .proj-thumb img{
@@ -348,7 +348,9 @@ footer{
 /* responsive */
 @media(max-width:900px){
   .hero-grid,.skills-layout,.edu-grid,.contact-grid{grid-template-columns:1fr;}
-  .proj-grid{grid-template-columns:1fr 1fr;}
+  .proj-card{grid-template-columns:1fr;}
+  .proj-thumb{border-radius:var(--radius) var(--radius) 0 0;}
+  .proj-body{padding:22px 26px 28px;}
   .nav-links{position:fixed;top:0;right:0;height:100vh;width:70%;background:rgba(10,9,16,.97);
     backdrop-filter:blur(20px);flex-direction:column;justify-content:center;align-items:flex-start;
     padding:40px;gap:28px;transform:translateX(100%);transition:transform .4s ease;}
@@ -413,7 +415,7 @@ footer{
         <h3>Mariam Ashraf</h3>
         <p>Front-End Developer</p>
         <div class="card-stats">
-          <div><b>5+</b><span>Projects Shipped</span></div>
+          <div><b>10</b><span>Projects Shipped</span></div>
           <div><b>176h</b><span>React Training</span></div>
           <div><b>3.71</b><span>GPA / 4.00</span></div>
         </div>
@@ -456,7 +458,7 @@ footer{
     <div class="edu-card reveal reveal-left">
       <h3>Bachelor's Degree in Business Information Systems</h3>
       <p>Modern Academy for Computer Science and Management Technology</p>
-      <p>Graduated 2026</p>
+      <p>Graduated July 2026</p>
       <div class="gpa-pill">GPA 3.71 / 4.00</div>
       <ul class="cert-list">
         <li>Front-End React Training Program — Huma Volve (176 hours)</li>
@@ -522,7 +524,7 @@ const skills = [
   {name:"Git &amp; GitHub", level:88},
 ];
 const chips = ["JavaScript","TypeScript","React.js","Tailwind CSS","Shadcn UI","Redux Toolkit","React Query","Axios","React Hook Form","Zod","REST APIs","JSON Server","Git & GitHub","HTML5","CSS3","Responsive Design"];
-const marqueeItems = ["TO.Z Marketing","Huma Volve","Modern Academy","Eventus Student Activity","Cairo, Egypt"];
+const marqueeItems = ["ALEXBANK","TO.Z Marketing","Huma Volve","Modern Academy","Eventus Student Activity","Cairo, Egypt"];
 
 const experience = [
   {
@@ -537,19 +539,33 @@ const experience = [
     badges:["React","Tailwind CSS","Client Work","Performance"]
   },
   {
-    role:"Frontend Developer Intern",
+    role:"Frontend Developer (Intern, then Developer)",
     company:"Huma Volve",
-    meta:"Mar 2026 – Apr 2026",
+    meta:"Mar – Apr 2026 · Sep – Nov 2026",
     bullets:[
-      "Built responsive React applications as part of a collaborative development team, following agile workflows.",
-      "Integrated REST APIs to power dynamic, data-driven front-end features.",
+      "Built React interfaces for 4 full-stack web applications as part of a collaborative frontend team, following agile workflows.",
+      "Integrated REST APIs to power dynamic, data-driven features across all 4 applications.",
       "Developed reusable, well-documented UI components to support a shared component library."
     ],
     badges:["React","REST APIs","Agile","Component Library"]
+  },
+  {
+    role:"Data Analyst",
+    company:"ALEXBANK — El Gomhouria Branch",
+    meta:"Nov 2026 – Present",
+    bullets:[
+      "Analyze branch data and prepare reports to support operational and customer-related decisions.",
+      "Apply analytical and problem-solving skills alongside ongoing frontend development."
+    ],
+    badges:["Data Analysis","Reporting"]
   }
 ];
 
 const projects = [
+  {emoji:"🩺", name:"Cure — Full Stack Web App", desc:"Team project at Huma Volve; built the React front end and integrated it with REST APIs for dynamic, data-driven features.", tags:["React","REST API","Team Project"], image:"assets/projects/cure.png", liveUrl:"https://cure-team-1.vercel.app/"},
+  {emoji:"🛒", name:"Grocery — Full Stack E-Commerce App", desc:"Team project at Huma Volve; built the React front end and integrated it with REST APIs for dynamic, data-driven features.", tags:["React","REST API","Team Project"], image:"assets/projects/grocery-team.png", liveUrl:"https://grocery-team-1.vercel.app/"},
+  {emoji:"🎓", name:"E-Tutor — Full Stack Learning Platform", desc:"Team project at Huma Volve; multilingual learning platform built with Next.js, TypeScript and React Query, with authentication (NextAuth) and REST API integration.", tags:["Next.js","TypeScript","React Query","REST API"], image:"assets/projects/e-tutor.png", liveUrl:"https://e-tutor-gamma.vercel.app/en"},
+  {emoji:"🤝", name:"CollabSpace — Full Stack Collaboration App", desc:"Team project at Huma Volve; built the front end and integrated it with REST APIs for dynamic, data-driven features.", tags:["REST API","Team Project"], image:"assets/projects/collab-space.png", liveUrl:"https://collab-space-next-team-kappa.vercel.app/"},
   {emoji:"🛒", name:"Grocery Store — Full Stack E-Commerce App", desc:"Built with React and JSON Server; implemented product catalog, cart, and REST API–driven data flow.", tags:["React","JSON Server","REST API"], image:"assets/projects/grocery-store.png", liveUrl:"https://grocery-store-chi-bice.vercel.app/"},
   {emoji:"🏋️", name:"Fitness Platform — Full Stack", desc:"Built with React, React Query, and JSON Server; implemented data fetching, caching, and dynamic UI states.", tags:["React","React Query","JSON Server"], image:"assets/projects/fitness-platform.png", liveUrl:"https://fitness-team-2.vercel.app/", githubUrl:"https://github.com/meroo19"},
   {emoji:"📺", name:"StreamVibe (Netflix Clone)", desc:"Built with React and Tailwind CSS; recreated a streaming platform UI with responsive layouts and dynamic content rows.", tags:["React","Tailwind CSS"], image:"assets/projects/stream-vibe.png", liveUrl:"https://stream-vibe-tawny.vercel.app/"},
@@ -603,7 +619,8 @@ const projGrid = document.getElementById('projGrid');
 projects.forEach((p,i)=>{
   const el = document.createElement('div');
   el.className = 'proj-card reveal reveal-up';
-  el.style.transitionDelay = (Math.floor(i/3)*0.06 + (i%3)*0.08)+'s';
+  el.style.transitionDelay = '0s';
+  el.style.top = (100 + i*18) + 'px';
 
   const linkUrl = p.liveUrl || p.githubUrl || 'https://github.com/meroo19';
   const linkLabel = p.liveUrl ? 'View Project →' : 'View on GitHub →';
