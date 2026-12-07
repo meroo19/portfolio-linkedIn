@@ -280,8 +280,18 @@ nav{
   width:100%;height:100%;object-fit:cover;display:block;
   transition:transform .5s cubic-bezier(.2,.7,.3,1);
 }
+.proj-thumb.image-missing{
+  background:linear-gradient(135deg,rgba(108,92,231,0.12),rgba(32,227,210,0.08));
+}
+.proj-thumb.image-missing::after{
+  content:'Project screenshot';
+  color:var(--text-faint);
+  font-size:13px;
+  letter-spacing:.04em;
+}
+.proj-thumb.image-missing img{display:none;}
 .proj-thumb:hover img{transform:scale(1.06);}
-.proj-emoji{font-size:32px;margin-bottom:18px;display:block;}
+
 .proj-card h3{font-size:19px;margin-bottom:10px;}
 .proj-card p{font-size:14px;color:var(--text-dim);line-height:1.65;margin-bottom:20px;}
 .proj-tags{display:flex;flex-wrap:wrap;gap:8px;}
@@ -321,6 +331,7 @@ nav{
   width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(135deg,var(--indigo),var(--pink));font-size:18px;flex-shrink:0;
 }
+.c-icon svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;}
 .contact-item h4{font-size:14px;margin-bottom:3px;}
 .contact-item p{font-size:13.5px;color:var(--text-dim);}
 .ripple-wrap{position:relative;display:flex;align-items:center;justify-content:center;height:340px;}
@@ -368,6 +379,7 @@ footer{
   *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
 }
 </style>
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
 
@@ -480,15 +492,15 @@ footer{
   <div class="contact-grid">
     <div class="stagger">
       <a class="contact-item reveal reveal-left" href="https://mail.google.com/mail/?view=cm&fs=1&to=mariamashraf0155@gmail.com" target="_blank" rel="noopener noreferrer">
-        <div class="c-icon">✉</div>
+        <div class="c-icon"><i data-lucide="mail-send" aria-hidden="true"></i></div>
         <div><h4>Email</h4><p>mariamashraf0155@gmail.com</p></div>
       </a>
       <div class="contact-item reveal reveal-left">
-        <div class="c-icon">☎</div>
+        <div class="c-icon"><i data-lucide="phone" aria-hidden="true"></i></div>
         <div><h4>Phone</h4><p>01551854279</p></div>
       </div>
       <div class="contact-item reveal reveal-left">
-        <div class="c-icon">📍</div>
+        <div class="c-icon"><i data-lucide="map-pin-check-inside" aria-hidden="true"></i></div>
         <div><h4>Location</h4><p>Cairo, Egypt</p></div>
       </div>
       <div class="contact-item reveal reveal-left">
@@ -517,11 +529,11 @@ const skills = [
   {name:"TypeScript", level:88},
   {name:"HTML5 &amp; CSS3", level:96},
   {name:"Tailwind CSS", level:92},
-  {name:"Redux Toolkit", level:82},
-  {name:"React Query", level:84},
-  {name:"REST APIs / Axios", level:90},
-  {name:"React Hook Form / Zod", level:80},
-  {name:"Git &amp; GitHub", level:88},
+  {name:"Redux Toolkit", level:80},
+  {name:"React Query", level:80},
+  {name:"REST APIs / Axios", level:80},
+  {name:"React Hook Form / Zod", level:60},
+  {name:"Git &amp; GitHub", level:70},
 ];
 const chips = ["JavaScript","TypeScript","React.js","Tailwind CSS","Shadcn UI","Redux Toolkit","React Query","Axios","React Hook Form","Zod","REST APIs","JSON Server","Git & GitHub","HTML5","CSS3","Responsive Design"];
 const marqueeItems = ["ALEXBANK","TO.Z Marketing","Huma Volve","Modern Academy","Eventus Student Activity","Cairo, Egypt"];
@@ -551,7 +563,7 @@ const experience = [
   },
   {
     role:"Data Analyst",
-    company:"ALEXBANK — El Gomhouria Branch",
+    company:"ALEXBANK",
     meta:"Nov 2026 – Present",
     bullets:[
       "Analyze branch data and prepare reports to support operational and customer-related decisions.",
@@ -562,16 +574,16 @@ const experience = [
 ];
 
 const projects = [
-  {emoji:"🩺", name:"Cure — Full Stack Web App", desc:"Team project at Huma Volve; built the React front end and integrated it with REST APIs for dynamic, data-driven features.", tags:["React","REST API","Team Project"], image:"assets/projects/cure.png", liveUrl:"https://cure-team-1.vercel.app/"},
-  {emoji:"🛒", name:"Grocery — Full Stack E-Commerce App", desc:"Team project at Huma Volve; built the React front end and integrated it with REST APIs for dynamic, data-driven features.", tags:["React","REST API","Team Project"], image:"assets/projects/grocery-team.png", liveUrl:"https://grocery-team-1.vercel.app/"},
-  {emoji:"🎓", name:"E-Tutor — Full Stack Learning Platform", desc:"Team project at Huma Volve; multilingual learning platform built with Next.js, TypeScript and React Query, with authentication (NextAuth) and REST API integration.", tags:["Next.js","TypeScript","React Query","REST API"], image:"assets/projects/e-tutor.png", liveUrl:"https://e-tutor-gamma.vercel.app/en"},
-  {emoji:"🤝", name:"CollabSpace — Full Stack Collaboration App", desc:"Team project at Huma Volve; built the front end and integrated it with REST APIs for dynamic, data-driven features.", tags:["REST API","Team Project"], image:"assets/projects/collab-space.png", liveUrl:"https://collab-space-next-team-kappa.vercel.app/"},
-  {emoji:"🛒", name:"Grocery Store — Full Stack E-Commerce App", desc:"Built with React and JSON Server; implemented product catalog, cart, and REST API–driven data flow.", tags:["React","JSON Server","REST API"], image:"assets/projects/grocery-store.png", liveUrl:"https://grocery-store-chi-bice.vercel.app/"},
-  {emoji:"🏋️", name:"Fitness Platform — Full Stack", desc:"Built with React, React Query, and JSON Server; implemented data fetching, caching, and dynamic UI states.", tags:["React","React Query","JSON Server"], image:"assets/projects/fitness-platform.png", liveUrl:"https://fitness-team-2.vercel.app/", githubUrl:"https://github.com/meroo19"},
-  {emoji:"📺", name:"StreamVibe (Netflix Clone)", desc:"Built with React and Tailwind CSS; recreated a streaming platform UI with responsive layouts and dynamic content rows.", tags:["React","Tailwind CSS"], image:"assets/projects/stream-vibe.png", liveUrl:"https://stream-vibe-tawny.vercel.app/"},
-  {emoji:"🩺", name:"Medical Clinic Website", desc:"Built with React and Tailwind CSS; designed a clean, conversion-focused clinic landing experience.", tags:["React","Tailwind CSS"], image:"assets/projects/medical-clinic.png", liveUrl:"https://medical-clinic-website-three.vercel.app/"},
-  {emoji:"❤️", name:"Care Agency Website", desc:"Built with React and Tailwind CSS; developed a healthcare service website with a professional, accessible layout.", tags:["React","Tailwind CSS"], image:"assets/projects/care-agency.png", liveUrl:"https://care-agency-gamma.vercel.app/"},
-  {emoji:"⚖️", name:"Law Firm Website", desc:"Built with React and CSS; designed a professional, trust-focused website for a legal services brand.", tags:["React","CSS"], image:"assets/projects/law-firm.png", githubUrl:"https://github.com/meroo19"},
+  {name:"Cure — Full Stack Web App", desc:"Team project at Huma Volve; built the React front end and integrated it with REST APIs for dynamic, data-driven features.", tags:["React","REST API","Team Project"], image:"assets/projects/cure.png", liveUrl:"https://cure-team-1.vercel.app/"},
+  {name:"Grocery — Full Stack E-Commerce App", desc:"Team project at Huma Volve; built the React front end and integrated it with REST APIs for dynamic, data-driven features.", tags:["React","REST API","Team Project"], image:"assets/projects/grocery-team.png", liveUrl:"https://grocery-team-1.vercel.app/"},
+  {name:"E-Tutor — Full Stack Learning Platform", desc:"Team project at Huma Volve; multilingual learning platform built with Next.js, TypeScript and React Query, with authentication (NextAuth) and REST API integration.", tags:["Next.js","TypeScript","React Query","REST API"], image:"assets/projects/e-tutor.png", liveUrl:"https://e-tutor-gamma.vercel.app/en"},
+  {name:"CollabSpace — Full Stack Collaboration App", desc:"Team project at Huma Volve; built the front end and integrated it with REST APIs for dynamic, data-driven features.", tags:["REST API","Team Project"], image:"assets/projects/collab-space.png", liveUrl:"https://collab-space-next-team-kappa.vercel.app/"},
+  {name:"Grocery Store — Full Stack E-Commerce App", desc:"Built with React and JSON Server; implemented product catalog, cart, and REST API–driven data flow.", tags:["React","JSON Server","REST API"], image:"assets/projects/grocery-store.png", liveUrl:"https://grocery-store-chi-bice.vercel.app/"},
+  {name:"Fitness Platform — Full Stack", desc:"Built with React, React Query, and JSON Server; implemented data fetching, caching, and dynamic UI states.", tags:["React","React Query","JSON Server"], image:"assets/projects/fitness-platform.png", liveUrl:"https://fitness-team-2.vercel.app/", githubUrl:"https://github.com/meroo19"},
+  {name:"StreamVibe (Netflix Clone)", desc:"Built with React and Tailwind CSS; recreated a streaming platform UI with responsive layouts and dynamic content rows.", tags:["React","Tailwind CSS"], image:"assets/projects/stream-vibe.png", liveUrl:"https://stream-vibe-tawny.vercel.app/"},
+  {name:"Medical Clinic Website", desc:"Built with React and Tailwind CSS; designed a clean, conversion-focused clinic landing experience.", tags:["React","Tailwind CSS"], image:"assets/projects/medical-clinic.png", liveUrl:"https://medical-clinic-website-three.vercel.app/"},
+  {name:"Care Agency Website", desc:"Built with React and Tailwind CSS; developed a healthcare service website with a professional, accessible layout.", tags:["React","Tailwind CSS"], image:"assets/projects/care-agency.png", liveUrl:"https://care-agency-gamma.vercel.app/"},
+  {name:"Law Firm Website", desc:"Built with React and CSS; designed a professional, trust-focused website for a legal services brand.", tags:["React","CSS"], image:"assets/projects/law-firm.png", liveUrl:"https://lawyer-corporate.vercel.app/"},
 ];
 
 /* ---------- RENDER ---------- */
@@ -626,9 +638,9 @@ projects.forEach((p,i)=>{
   const linkLabel = p.liveUrl ? 'View Project →' : 'View on GitHub →';
 
   el.innerHTML = `
-    <a class="proj-thumb" href="${linkUrl}" target="_blank" rel="noopener noreferrer" aria-label="${p.name} preview">
+    <a class="proj-thumb" href="${linkUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.name} project">
       <img src="${p.image}" alt="${p.name} screenshot" loading="lazy"
-        onerror="this.closest('.proj-thumb').innerHTML='<span class=proj-emoji style=margin:0>${p.emoji}</span>'">
+        onerror="this.style.display='none'; this.closest('.proj-thumb').classList.add('image-missing'); this.closest('.proj-thumb').setAttribute('aria-label', '${p.name} screenshot not added yet');">
     </a>
     <div class="proj-body">
       <h3>${p.name}</h3>
@@ -639,6 +651,9 @@ projects.forEach((p,i)=>{
   `;
   projGrid.appendChild(el);
 });
+
+/* ---------- LUCIDE ICONS ---------- */
+if (window.lucide) lucide.createIcons();
 
 /* ---------- LOADER ---------- */
 window.addEventListener('load', ()=>{
