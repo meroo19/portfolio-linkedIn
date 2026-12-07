@@ -127,12 +127,38 @@ nav{
 }
 .tag-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:pulse-dot 1.8s infinite;}
 @keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:.35;}}
-.hero-name{
-  font-size:clamp(44px,6.6vw,86px);line-height:1.02;margin-bottom:18px;
-  background:linear-gradient(100deg,#fff 10%,var(--indigo-soft) 32%,var(--pink) 55%,var(--cyan) 75%,#fff 95%);
-  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:shimmer 6s linear infinite;
+
+.hero-name {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+  font-size: clamp(36px, 6.6vw, 86px);
+  line-height: 1.02;
+  margin-bottom: 18px;
+  background: linear-gradient(100deg, #fff 10%, var(--indigo-soft) 32%, var(--pink) 55%, var(--cyan) 75%, #fff 95%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
 }
+
+.type-caret {
+  position: absolute;
+  left: 100%;
+  top: 5%;
+  width: .06em;
+  height: .9em;
+  margin-left: .06em;
+  background: var(--cyan);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
 .hero-role{font-size:clamp(17px,2vw,22px);color:var(--text-dim);margin-bottom:36px;max-width:560px;}
 .hero-role b{color:var(--text);font-weight:500;}
 .cta-row{display:flex;gap:18px;flex-wrap:wrap;}
@@ -412,7 +438,10 @@ footer{
   <div class="hero-grid">
     <div class="stagger">
       <div class="tag reveal reveal-up"><span class="tag-dot"></span> Available for new opportunities</div>
-      <h1 class="hero-name reveal reveal-up">Mariam Ashraf</h1>
+      <h1 class="hero-name reveal reveal-up" aria-label="Mariam Ashraf">
+  <span id="typedName">Mariam Ashraf</span>
+  <span class="type-caret" aria-hidden="true"></span>
+</h1>
       <p class="hero-role reveal reveal-up">Front-End Developer building responsive, production-ready interfaces with <b>React</b>, <b>TypeScript</b> and <b>Tailwind CSS</b> — from e-commerce to healthcare platforms.</p>
       <div class="cta-row reveal reveal-up">
         <button class="btn btn-primary magnetic" onclick="document.getElementById('projects').scrollIntoView()">View Projects</button>
@@ -654,6 +683,38 @@ projects.forEach((p,i)=>{
 
 /* ---------- LUCIDE ICONS ---------- */
 if (window.lucide) lucide.createIcons();
+/* ---------- TYPING NAME (type, erase, repeat) ---------- */
+(function () {
+  const el = document.getElementById('typedName');
+
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const text = 'Mariam Ashraf';
+  let i = 0;
+  let del = false;
+
+  el.textContent = '';
+
+  function tick() {
+    el.textContent = text.slice(0, i);
+
+    let delay = del ? 60 : 110;
+
+    if (!del && i === text.length) {
+      del = true;
+      delay = 1600;
+    } else if (del && i === 0) {
+      del = false;
+      delay = 500;
+    } else {
+      i += del ? -1 : 1;
+    }
+
+    setTimeout(tick, delay);
+  }
+
+  setTimeout(tick, 2300);
+})();
 
 /* ---------- LOADER ---------- */
 window.addEventListener('load', ()=>{
